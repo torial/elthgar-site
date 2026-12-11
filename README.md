@@ -35,18 +35,36 @@ from disk does not work.
 
 ## Deploy
 
-Upload the **contents** of `site/` to the domain's web root, the folder that holds
-WordPress's `index.php`, `wp-content/` and so on.
+Either route serves the same `site/` folder.
 
-- `site/wp-content/uploads/` reuses WordPress's own image paths, so old image links keep
-  working.
+**GitHub Pages (recommended).** `.github/workflows/pages.yml` runs `build.py` and
+`linkcheck.py` on every push to `main` and publishes `site/`. A failing link check stops
+the deploy, and the previous version stays live. One-time setup:
+
+1. Push this repository to GitHub, then set Settings > Pages > Source to "GitHub Actions".
+2. At the DNS provider (Epik), point `elthgar.com` at GitHub with A records
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Point
+   `www` at `<user>.github.io` with a CNAME. Leave the MX (mail) records alone.
+3. In Settings > Pages, enter `elthgar.com` as the custom domain (the build also writes
+   `site/CNAME`), and tick "Enforce HTTPS" once the certificate is issued.
+4. Retire the WordPress install once the site answers from GitHub.
+
+The build writes `site/.nojekyll` so Pages serves the files as they are.
+
+**Upload to the existing host instead.** Upload the **contents** of `site/` to the web
+root, the folder that holds WordPress's `index.php`, `wp-content/` and so on.
+
 - Back up and remove the WordPress files (PHP, `wp-admin/`, `wp-includes/`). A leftover
-  `index.php` can take precedence over `index.html` on some hosts.
+  `index.php` can take precedence over `index.html`.
+- `site/.htaccess` replaces WordPress's own (the host is LiteSpeed, which reads Apache
+  `.htaccess` files). It serves `404.html` for missing pages and redirects `/feed/` to
+  `/feed.xml`.
+
+**Either way:**
+
+- Old image links keep working, because `site/wp-content/uploads/` reuses WordPress's
+  image paths.
 - Keep the database export as a backup; nothing reads it after the switch.
-- The build writes `site/.htaccess`, which replaces WordPress's own (the host is
-  LiteSpeed, which reads Apache `.htaccess` files). It serves `404.html` for missing
-  pages, sends `/feed/` and `/comments/feed/` to `/feed.xml`, and sends `/author/<name>/`
-  (WordPress's author pages) to the home page.
 
 ## Every old URL still works
 
@@ -55,13 +73,15 @@ WordPress's `index.php`, `wp-content/` and so on.
 - Category listings: `/category/<slug>/`
 - Monthly archives: `/YYYY/MM/`
 - Home page: `/`, then `/page/2/` (20 posts per page, the WordPress setting)
+- Author pages: `/author/admin/` and `/author/mckay_sean/`
+- Feeds: `/feed/` and `/comments/feed/`, the same RSS as `/feed.xml`
 
 Checked against WordPress's own sitemap (`/wp-sitemap.xml`, independent of the export
 the build reads): all 58 of its URLs exist in `site/`.
 
-Links written in posts as `?page_id=NN` or `?p=NN` are rewritten to the real paths. The
-feed moved from `/feed/` to `/feed.xml`; a static host cannot serve a feed at a
-directory URL.
+Links written in posts as `?page_id=NN` or `?p=NN` are rewritten to the real paths.
+`compare_live.py` checks every page's body text, images and links against the live
+WordPress.
 
 ## Decisions
 
@@ -97,7 +117,10 @@ same image (`STAND_INS` in `build.py`):
 | `finaltuon-e1430892629467.jpg` | `finaltuon-225x300.jpg` |
 | `torial_map-scaled.jpg` | `torial_map-683x1024.jpg` |
 
-One image is in no capture: **`2015/05/MapT-e1432086945139.jpg`**, used on "Tuon Tribes",
-"Pyrr" and "About the Artist". It shows as a broken image until the original is put in
-`raw/uploads/2015/05/` and the site is rebuilt. The same goes for any better original:
-drop it into `raw/uploads/` under its path and rebuild, and the stand-in stops applying.
+One image was in no capture at all: `2015/05/MapT-e1432086945139.jpg`, the Tuon Tribes
+and Pyrr map, used on "Tuon Tribes", "Pyrr" and "About the Artist". It came from
+`C:\Projects\writing\Stories\elthgar_com_excavation\MapT_2015.jpg`, at exactly the
+2250x1500 size WordPress recorded for it.
+
+To use a better original of any image, put it in `raw/uploads/` under its path and
+rebuild; the stand-in stops applying.

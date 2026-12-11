@@ -20,6 +20,7 @@ SITE_URL = "https://elthgar.com"
 TITLE, TAGLINE = "Elthgar", "the dark land"
 PER_PAGE = 20                               # the WordPress setting (20 on the home page)
 AUTHORS = {1: "Sean (Author)", 3229: "Sean McKay"}   # as the site displayed them
+AUTHOR_SLUGS = {1: "admin", 3229: "mckay_sean"}       # /author/<slug>/ as the live site links them
 
 # The menu as the site had it (Appearance > Menus), captured from the 2024 page.
 MENU = [
@@ -201,7 +202,7 @@ class Site:
                 f'<h2 class="post-title"><a href="{link}">{p["title"]["rendered"]}</a></h2>')
         return f"""<article class="post">
   {head}
-  <div class="postmeta"><a class="date" href="{link}"><time datetime="{p['date']}">{nice(d)}</time></a><span class="author">{esc(AUTHORS.get(p['author'], 'Sean'))}</span><span class="cats">{cats}</span></div>
+  <div class="postmeta"><a class="date" href="{link}"><time datetime="{p['date']}">{nice(d)}</time></a><a class="author" href="/author/{AUTHOR_SLUGS.get(p['author'], 'admin')}/">{esc(AUTHORS.get(p['author'], 'Sean'))}</a><span class="cats">{cats}</span></div>
   <div class="entry">{self.fix(p['content']['rendered'])}</div>
 </article>"""
 
@@ -253,15 +254,25 @@ class Site:
         self.page("/404/", "Not found", '<article class="post"><h2 class="post-title">Not found</h2>'
                   '<div class="entry"><p>That page is not here. Try the menu above, or the '
                   '<a href="/">home page</a>.</p></div></article>')
+        # Author archives at WordPress's own addresses (slugs as the live site links them).
+        for aid, slug in AUTHOR_SLUGS.items():
+            ps = [p for p in self.posts if p["author"] == aid]
+            if ps:
+                self.listing(f"/author/{slug}/", AUTHORS[aid], ps, f"Posts by {esc(AUTHORS[aid])}")
         shutil.copy(OUT / "404" / "index.html", OUT / "404.html")
         self.feed()
-        # The host is LiteSpeed (reads Apache .htaccess). Removing WordPress removes its
-        # rewrite rules, so the old feed and author URLs need their own answers.
+        # Works on any host, GitHub Pages included (which serves 404.html itself and ignores
+        # .htaccess): the feed is ALSO written at /feed/ and /comments/feed/ as index.html,
+        # so an old subscription keeps resolving without a redirect.
         (OUT / ".htaccess").write_text(
             "ErrorDocument 404 /404.html\n"
             "RedirectMatch 301 ^/feed/?$ /feed.xml\n"
-            "RedirectMatch 301 ^/comments/feed/?$ /feed.xml\n"
-            "RedirectMatch 301 ^/author/[^/]+/?$ /\n", encoding="utf-8", newline="\n")
+            "RedirectMatch 301 ^/comments/feed/?$ /feed.xml\n", encoding="utf-8", newline="\n")
+        for d in ("feed", "comments/feed"):
+            (OUT / d).mkdir(parents=True, exist_ok=True)
+            shutil.copy(OUT / "feed.xml", OUT / d / "index.html")
+        (OUT / ".nojekyll").write_text("", encoding="utf-8")        # GitHub Pages: serve as-is
+        (OUT / "CNAME").write_text("elthgar.com\n", encoding="utf-8", newline="\n")
         print(f"{len(self.written)} pages written: {len(self.posts)} posts, {len(self.pages)} pages, "
               f"the rest listings/archives/404")
 
