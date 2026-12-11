@@ -1,0 +1,164 @@
+/* Elthgar -- a re-creation of the ZeeStyle theme (ThemeZee, GPL) in its green colour
+   scheme, as elthgar.com wore it until 2024. Values measured from the 2024 page; the
+   theme's three background images (header_bg, navi, sidebar_bg) are CSS gradients here. */
+
+:root {
+  --sky: #81b2ea;          /* page background (custom background colour) */
+  --earth: #835c3b;        /* the wrapper */
+  --green: #0b5e00;
+  --green-dark: #084500;
+  --panel: #eee;
+  --panel-2: #ddd;
+  --ink: #222;
+  --muted: #777;
+  --gloss: linear-gradient(to bottom, rgba(255,255,255,.22), rgba(255,255,255,.04) 50%, rgba(0,0,0,.08));
+}
+
+* { box-sizing: border-box; }
+html { font-size: 90%; }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font: 1rem/1.55 Verdana, Helvetica, Arial, sans-serif;
+}
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+img { max-width: 100%; height: auto; }
+
+#wrapper {
+  max-width: 1250px; margin: 30px auto 10px; padding: 0 0 1px;
+  background: var(--earth); border-radius: 5px;
+}
+
+/* header ------------------------------------------------------------------ */
+#header {
+  margin: 5px; padding: 20px; border-radius: 5px;
+  background: var(--gloss), var(--green);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+#logo a { text-decoration: none; }
+#logo h1 { margin: 0; color: #fff; font-weight: 400; font-size: 2.5rem; line-height: 1.2; }
+#logo .tagline { margin: 0; color: #fff; font-weight: 700; font-size: 1rem; }
+
+#navi { background: rgba(255,255,255,.12); border-radius: 5px; margin: 0 10px; }
+#navi ul { list-style: none; margin: 0; padding: 0; }
+#navi > .menu { display: flex; flex-wrap: wrap; }
+#navi li { position: relative; }
+#navi a {
+  display: block; padding: 12px 17px; color: #fff; font-weight: 700; text-decoration: none;
+  white-space: nowrap;
+}
+#navi > .menu > li:hover > a, #navi > .menu > li.current > a { background: rgba(0,0,0,.18); border-radius: 5px; }
+#navi .sub-menu {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 10; min-width: 230px;
+  background: var(--green); border-radius: 0 0 5px 5px; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+}
+#navi .sub-menu a { padding: 9px 15px; font-weight: 400; white-space: normal; }
+#navi .sub-menu a:hover { background: rgba(255,255,255,.15); }
+#navi li:hover > .sub-menu, #navi li:focus-within > .sub-menu { display: block; }
+
+#custom_header { margin: 0 5px 5px; line-height: 0; }
+#custom_header img { border-radius: 5px; width: 950px; max-width: 100%; }
+
+/* layout ------------------------------------------------------------------ */
+#wrap { display: flex; align-items: flex-start; gap: 5px; padding: 0 5px; }
+#content { flex: 1 1 auto; min-width: 0; }
+#sidebar { flex: 0 0 295px; list-style: none; margin: 0; padding: 0; }
+
+/* posts ------------------------------------------------------------------- */
+.post { background: var(--panel); border-radius: 5px; padding: 15px; margin: 0 0 5px; }
+.post-title { margin: 0; font-size: 2.1rem; font-weight: 400; line-height: 1.2; color: var(--green); }
+.post-title a { text-decoration: none; }
+.archive-title {
+  margin: 0 0 5px; padding: 10px 15px; border-radius: 5px; color: #fff; font-size: 1.1rem;
+  background: var(--gloss), var(--green);
+}
+.postmeta {
+  margin: 10px 0; padding: 0 0 0; background: var(--panel-2); border-radius: 5px;
+  font-size: .9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0;
+}
+.postmeta .date {
+  color: #fff; font-weight: 700; font-size: .81rem; padding: 8px 12px; border-radius: 5px;
+  text-decoration: none; background: var(--gloss), var(--green);
+}
+.postmeta .author, .postmeta .cats { padding: 0 10px; }
+.postmeta .author { border-right: 1px solid #bbb; color: var(--green); }
+.entry { padding: 5px 0; overflow-wrap: anywhere; }
+.entry p { margin: 5px 0 10px; }
+.entry h1, .entry h2, .entry h3, .entry h4 { color: var(--green); font-weight: 400; line-height: 1.25; }
+.entry blockquote { margin: 10px 20px; padding: 5px 15px; border-left: 4px solid var(--green); background: #f6f6f6; }
+.entry table { border-collapse: collapse; margin: 10px 0; }
+.entry td, .entry th { border: 1px solid #ccc; padding: 4px 8px; vertical-align: top; }
+
+/* WordPress content classes the posts and pages use */
+.aligncenter { display: block; margin: 10px auto; }
+.alignleft { float: left; margin: 5px 15px 10px 0; }
+.alignright { float: right; margin: 5px 0 10px 15px; }
+.entry::after, .post::after { content: ""; display: table; clear: both; }
+.wp-caption { max-width: 100%; background: #f6f6f6; border: 1px solid #ddd; padding: 5px; border-radius: 5px; text-align: center; }
+.wp-caption-text, figcaption { font-size: .85rem; color: var(--muted); margin: 4px 0 0; }
+.wp-block-image { margin: 10px 0; }
+.wp-block-image.aligncenter, .wp-block-image .aligncenter { text-align: center; }
+.screen-reader-text { position: absolute; left: -9999px; }
+
+.navigation { display: flex; justify-content: space-between; margin: 5px 0; }
+.navigation a {
+  color: #fff; font-weight: 700; padding: 8px 14px; border-radius: 5px; text-decoration: none;
+  background: var(--gloss), var(--green);
+}
+.navigation .newer { margin-left: auto; }
+
+/* sidebar ----------------------------------------------------------------- */
+.widget {
+  margin: 0 0 5px; border-radius: 5px; padding: 0 0 8px;
+  background: linear-gradient(to bottom, #f4f4f4, #e2e2e2);
+}
+.widgettitle {
+  margin: 0; padding: 7px 12px; border-radius: 5px; color: #fff; font-size: 1rem; font-weight: 700;
+  background: var(--gloss), var(--green);
+}
+.widget ul { list-style: none; margin: 0; padding: 4px 0 0; }
+.widget li { margin: 5px 10px; padding: 3px; color: var(--muted); border-radius: 5px; }
+.widget li:hover { background: rgba(0,0,0,.05); }
+.widget .book a { display: block; text-decoration: none; padding: 6px 8px; border: 1px solid #ccc; border-radius: 5px; background: #fff; }
+.widget .book strong { display: block; color: var(--green); }
+.widget .book span { color: var(--muted); font-size: .85rem; }
+
+/* footer ------------------------------------------------------------------ */
+#footer {
+  margin: 5px; padding: 10px 15px; border-radius: 5px; color: #fff; font-weight: 700; font-size: .9rem;
+  background: var(--gloss), var(--green); display: flex; justify-content: space-between; flex-wrap: wrap;
+}
+#footer .credit { font-weight: 400; font-size: .81rem; }
+
+/* narrow screens (the original was a fixed 1250px layout) ----------------- */
+@media (max-width: 900px) {
+  #wrapper { margin: 0; border-radius: 0; }
+  #wrap { flex-direction: column; }
+  #sidebar { flex-basis: auto; width: 100%; }
+  #navi { margin: 0; width: 100%; }
+  #navi > .menu { flex-direction: column; }
+  #navi .sub-menu { display: block; position: static; box-shadow: none; background: none; padding-left: 15px; }
+  #navi .sub-menu a { padding: 5px 17px; }
+  .post-title { font-size: 1.6rem; }
+}
+
+/* where an Amazon ad widget was */
+.amazon-link {
+  display: inline-block; padding: 6px 12px; border-radius: 5px; color: #fff; font-weight: 700;
+  text-decoration: none; background: var(--gloss), #c45500;
+}
+a:hover .amazon-link, a.amazon-link:hover { color: #fff; filter: brightness(1.1); }
+
+/* the menu collapses behind "Menu" on narrow screens (always open on wide ones) */
+#menu-toggle > summary { display: none; }
+@media (max-width: 900px) {
+  #menu-toggle { width: 100%; }
+  #menu-toggle > summary {
+    display: block; cursor: pointer; list-style: none; color: #fff; font-weight: 700;
+    padding: 10px 15px; border-radius: 5px; background: rgba(255,255,255,.12);
+  }
+  #menu-toggle > summary::-webkit-details-marker { display: none; }
+  #menu-toggle > summary::before { content: "\2630  "; }
+  #menu-toggle[open] > summary { border-radius: 5px 5px 0 0; }
+  #menu-toggle[open] #navi { border-radius: 0 0 5px 5px; }
+}
