@@ -49,6 +49,15 @@ the deploy, and the previous version stays live. One-time setup:
    `site/CNAME`), and tick "Enforce HTTPS" once the certificate is issued.
 4. Retire the WordPress install once the site answers from GitHub.
 
+Live setup (2026-12-11): the repository is `torial/elthgar-site`, Pages builds from
+GitHub Actions, and the custom domain is `elthgar.com`. DNS is at Epik (nameservers
+`epsilon1/2.kc.epik.com`).
+
+**Mail warning.** The MX record points at `mail.elthgar.com`, which has its own A record
+pointing at the Epik hosting server (`66.223.49.32`). Changing the `elthgar.com` A
+records does not touch mail. Cancelling the Epik hosting plan, or changing
+`mail.elthgar.com`, would stop elthgar.com email.
+
 The build writes `site/.nojekyll` so Pages serves the files as they are.
 
 **Upload to the existing host instead.** Upload the **contents** of `site/` to the web
