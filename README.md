@@ -97,7 +97,7 @@ same image (`STAND_INS` in `build.py`):
 | `finaltuon-e1430892629467.jpg` | `finaltuon-225x300.jpg` |
 | `torial_map-scaled.jpg` | `torial_map-683x1024.jpg` |
 
-One image is in no capture: **`2015/05/MapT-e1432086945139.jpg`**, used on "Pyrr" and
-"About the Artist". It shows as a broken image until the original is put in
+One image is in no capture: **`2015/05/MapT-e1432086945139.jpg`**, used on "Tuon Tribes",
+"Pyrr" and "About the Artist". It shows as a broken image until the original is put in
 `raw/uploads/2015/05/` and the site is rebuilt. The same goes for any better original:
 drop it into `raw/uploads/` under its path and rebuild, and the stand-in stops applying.
