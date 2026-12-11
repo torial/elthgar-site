@@ -255,6 +255,13 @@ class Site:
                   '<a href="/">home page</a>.</p></div></article>')
         shutil.copy(OUT / "404" / "index.html", OUT / "404.html")
         self.feed()
+        # The host is LiteSpeed (reads Apache .htaccess). Removing WordPress removes its
+        # rewrite rules, so the old feed and author URLs need their own answers.
+        (OUT / ".htaccess").write_text(
+            "ErrorDocument 404 /404.html\n"
+            "RedirectMatch 301 ^/feed/?$ /feed.xml\n"
+            "RedirectMatch 301 ^/comments/feed/?$ /feed.xml\n"
+            "RedirectMatch 301 ^/author/[^/]+/?$ /\n", encoding="utf-8", newline="\n")
         print(f"{len(self.written)} pages written: {len(self.posts)} posts, {len(self.pages)} pages, "
               f"the rest listings/archives/404")
 
