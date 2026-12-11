@@ -43,8 +43,10 @@ WordPress's `index.php`, `wp-content/` and so on.
 - Back up and remove the WordPress files (PHP, `wp-admin/`, `wp-includes/`). A leftover
   `index.php` can take precedence over `index.html` on some hosts.
 - Keep the database export as a backup; nothing reads it after the switch.
-- `404.html` is the not-found page. On Apache it needs `ErrorDocument 404 /404.html` in
-  `.htaccess`, which replaces WordPress's rewrite rules.
+- The build writes `site/.htaccess`, which replaces WordPress's own (the host is
+  LiteSpeed, which reads Apache `.htaccess` files). It serves `404.html` for missing
+  pages, sends `/feed/` and `/comments/feed/` to `/feed.xml`, and sends `/author/<name>/`
+  (WordPress's author pages) to the home page.
 
 ## Every old URL still works
 
@@ -53,6 +55,9 @@ WordPress's `index.php`, `wp-content/` and so on.
 - Category listings: `/category/<slug>/`
 - Monthly archives: `/YYYY/MM/`
 - Home page: `/`, then `/page/2/` (20 posts per page, the WordPress setting)
+
+Checked against WordPress's own sitemap (`/wp-sitemap.xml`, independent of the export
+the build reads): all 58 of its URLs exist in `site/`.
 
 Links written in posts as `?page_id=NN` or `?p=NN` are rewritten to the real paths. The
 feed moved from `/feed/` to `/feed.xml`; a static host cannot serve a feed at a
