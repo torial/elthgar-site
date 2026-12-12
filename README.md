@@ -50,7 +50,8 @@ the deploy, and the previous version stays live. One-time setup:
 4. Retire the WordPress install once the site answers from GitHub.
 
 Live setup (2026-12-11): the repository is `torial/elthgar-site`, Pages builds from
-GitHub Actions, and the custom domain is `elthgar.com`. DNS is at Epik (nameservers
+GitHub Actions, and the custom domain is `elthgar.com` with HTTPS enforced (Let's Encrypt
+certificate, renewed by GitHub). DNS is in the Epik hosting control panel's Zone Editor (nameservers
 `epsilon1/2.kc.epik.com`).
 
 **Mail warning.** The MX record points at `mail.elthgar.com`, which has its own A record
